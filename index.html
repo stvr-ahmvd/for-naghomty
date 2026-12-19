@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كريسماس 2026 | لـ نغومتي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071012;
+      --bg-pine: #0d1d21;
+      --gold: #dfc07f;
+      --gold-soft: #f0dba8;
+      --crimson: #a8323a;
+      --crimson-soft: #c74a53;
+      --ice: #8ed2ec;
+      --ice-soft: #b8e6f7;
+      --cream: #faf3e6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 60% 42% at 88% 8%, rgba(168, 50, 58, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 58% 45% at 10% 18%, rgba(142, 210, 236, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 38% at 50% 52%, rgba(142, 210, 236, 0.06) 0%, transparent 65%),
+        radial-gradient(ellipse 68% 48% at 78% 86%, rgba(168, 50, 58, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 42% at 22% 90%, rgba(142, 210, 236, 0.11) 0%, transparent 65%),
+        linear-gradient(180deg, #071012 0%, #0a181c 52%, #070e10 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Subtle Hero Ambient Orbs (red + icy blue + gold) */
+    .hero-glow-red {
+      background: radial-gradient(circle, rgba(168, 50, 58, 0.24) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+    .hero-glow-ice {
+      background: radial-gradient(circle, rgba(142, 210, 236, 0.20) 0%, transparent 70%);
+      filter: blur(54px);
+    }
+    .hero-glow-gold {
+      background: radial-gradient(circle, rgba(223, 192, 127, 0.12) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    /* Festive Divider Line (ice + gold + crimson) */
+    .festive-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(142, 210, 236, 0.45), rgba(168, 50, 58, 0.5), rgba(223, 192, 127, 0.5), rgba(142, 210, 236, 0.45), transparent);
+    }
+
+    /* Glass Panels */
+    .glass-card {
+      background: rgba(12, 26, 30, 0.66);
+      border: 1px solid rgba(142, 210, 236, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .frost-glow {
+      box-shadow: 0 0 38px rgba(142, 210, 236, 0.10), 0 0 30px rgba(168, 50, 58, 0.11);
+    }
+
+    /* Wax Seal Envelope */
+    .letter-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-10px);
+      transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, transform 0.6s ease;
+    }
+    .letter-body.open {
+      max-height: 920px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .envelope-seal {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .envelope-seal:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 30px rgba(199, 74, 83, 0.65), 0 0 18px rgba(142, 210, 236, 0.32);
+    }
+
+    /* Password Shake Animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    /* Floating Bottom-Right Music Toggle Button */
+    .music-fab-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      left: auto;
+      z-index: 50;
+      direction: ltr;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+    .music-ring {
+      animation: pulseRing 2.1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Wish Card Active */
+    .wish-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wish-card.lit {
+      background: linear-gradient(145deg, rgba(168, 50, 58, 0.16), rgba(142, 210, 236, 0.12));
+      border-color: rgba(142, 210, 236, 0.52);
+      box-shadow: 0 0 24px rgba(142, 210, 236, 0.16);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft { animation: floatSoft 4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="selection:bg-[#8ed2ec]/30 selection:text-white">
+  <!-- Embedded Audio File (Lovesong by Adele, 2:55 to 4:52) -->
+<audio id="bg-audio" preload="metadata" src="song.mp3"></audio>
+  <!-- Falling Snow (always on) -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Top Navigation (Minimal) -->
+  <header class="fixed top-0 inset-x-0 z-30 transition-all duration-300" id="top-nav">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2 text-[#b8e6f7] font-bold tracking-wide text-sm sm:text-base whitespace-nowrap">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#a8323a]/30 to-[#8ed2ec]/20 border border-[#8ed2ec]/40">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#b8e6f7]"></i>
+        </span>
+        <span class="font-serif-display italic text-lg" dir="ltr">2026 → 2027</span>
+      </a>
+
+      <button id="open-customize-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs border border-[#8ed2ec]/40 bg-[#0d1d21]/70 text-[#b8e6f7] hover:bg-[#8ed2ec]/15 transition cursor-pointer whitespace-nowrap">
+        <i data-lucide="pen-line" class="w-3.5 h-3.5 text-[#dfc07f]"></i>
+        <span>تخصيص</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20 pb-16 overflow-hidden">
+    <!-- Ambient Decorative Orbs (Red + Icy Blue + Soft Gold) -->
+    <div class="hero-glow-red absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"></div>
+    <div class="hero-glow-ice absolute top-12 -left-24 w-[28rem] h-[28rem] rounded-full pointer-events-none"></div>
+    <div class="hero-glow-gold absolute bottom-12 right-1/4 w-72 h-72 rounded-full pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-[#8ed2ec]/35 text-[#b8e6f7] text-xs sm:text-sm mb-7">
+        <span class="w-2 h-2 rounded-full bg-[#c74a53]"></span>
+        <span>كريسماس سعيد • داخلين السنة الجديدة سوا</span>
+        <span class="w-2 h-2 rounded-full bg-[#8ed2ec]"></span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-[#faf3e6] drop-shadow-lg mb-5">
+        شكراً إنك عدّيتي
+        <span class="font-serif-display italic text-[#8ed2ec]">2026</span>
+        معايا،
+        <br />
+        وداخلين
+        <span class="font-serif-display italic text-[#c74a53]">2027</span>
+        سوا
+      </h1>
+
+      <p id="hero-subtitle" class="text-base sm:text-lg text-[#faf3e6]/82 max-w-xl mx-auto leading-relaxed mb-9">
+        يا <span class="text-[#b8e6f7] font-bold recipient-name">نغومتي</span>، وجودك في السنة دي هو أكتر حاجة فرقت معايا، وحبيت أستقبل السنة الجديدة معاكي من هنا.
+      </p>
+
+      <!-- Live New Year Countdown -->
+      <div class="glass-card frost-glow rounded-2xl p-4 sm:p-5 max-w-lg mx-auto border border-[#8ed2ec]/25">
+        <p class="text-xs text-[#b8e6f7] mb-3 tracking-wide">
+          العد التنازلي لبداية <span class="font-serif-display italic text-[#c74a53] font-semibold">2027</span>
+        </p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-4" dir="ltr">
+          <div class="rounded-xl bg-[#071012]/78 border border-[#8ed2ec]/28 py-2.5 px-1">
+            <div id="cd-days" class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#b8e6f7]">00</div>
+            <div class="text-[11px] text-[#faf3e6]/65 mt-0.5">يوم</div>
+          </div>
+          <div class="rounded-xl bg-[#071012]/78 border border-[#dfc07f]/22 py-2.5 px-1">
+            <div id="cd-hours" class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#f0dba8]">00</div>
+            <div class="text-[11px] text-[#faf3e6]/65 mt-0.5">ساعة</div>
+          </div>
+          <div class="rounded-xl bg-[#071012]/78 border border-[#dfc07f]/22 py-2.5 px-1">
+            <div id="cd-mins" class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#f0dba8]">00</div>
+            <div class="text-[11px] text-[#faf3e6]/65 mt-0.5">دقيقة</div>
+          </div>
+          <div class="rounded-xl bg-[#071012]/78 border border-[#a8323a]/35 py-2.5 px-1">
+            <div id="cd-secs" class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#c74a53]">00</div>
+            <div class="text-[11px] text-[#faf3e6]/65 mt-0.5">ثانية</div>
+          </div>
+        </div>
+        <p id="cd-done-msg" class="hidden text-sm text-[#b8e6f7] font-semibold mt-3">كل سنة وإنتي طيبة وبخير يا رب — سنة 2027 سعيدة علينا!</p>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <a href="#letter" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-[#8ed2ec]/75 hover:text-[#c74a53] transition float-soft" aria-label="انزلي لتحت">
+      <i data-lucide="chevron-down" class="w-6 h-6"></i>
+    </a>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-6"><div class="festive-divider"></div></div>
+
+  <!-- Interactive Letter Section (Protected with passcode 0220) -->
+  <section id="letter" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-widest text-[#8ed2ec] font-bold">رسالة خاصة</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[#faf3e6] mt-2">كلام من القلب قبل السنة الجديدة</h2>
+      </div>
+
+      <div class="glass-card frost-glow rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <!-- Decorative corners (Red + Icy Blue mix) -->
+        <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-[#a8323a]/60 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-[#8ed2ec]/55 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-[#8ed2ec]/55 rounded-br-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-[#a8323a]/60 rounded-bl-xl pointer-events-none"></div>
+
+        <div id="envelope-closed-view" class="py-4">
+          <p class="text-[#faf3e6]/78 text-sm sm:text-base mb-6">
+            الرسالة دي مقفولة ومكتوبة مخصوص ليكي يا <span class="text-[#b8e6f7] font-semibold recipient-name">نغومتي</span>…
+          </p>
+          <button id="toggle-letter-btn" type="button"
+            class="envelope-seal inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#c74a53] to-[#872128] border-4 border-[#8ed2ec]/65 text-[#faf3e6] shadow-xl cursor-pointer mx-auto"
+            aria-label="افتحي الرسالة">
+            <i data-lucide="heart" class="w-8 h-8 fill-[#faf3e6]"></i>
+          </button>
+          <p class="text-xs text-[#b8e6f7] mt-4">اضغطي على القلب واكتبي الباسورد عشان تفتحي الرسالة (تلميح: تاريخ مميز)</p>
+        </div>
+
+        <div id="letter-body" class="letter-body text-right">
+          <div class="bg-[#faf3e6] text-[#1c1a16] rounded-2xl p-6 sm:p-9 shadow-inner mt-2 border-t-4 border-[#a8323a]">
+            <div class="flex items-center justify-between border-b border-[#1c1a16]/12 pb-4 mb-5">
+              <span class="font-bold text-[#a8323a] text-base sm:text-lg">يا <span class="recipient-name">نغومتي</span>،</span>
+              <span class="font-serif-display italic text-sm text-[#3e6b7c]">Dec 2026</span>
+            </div>
+
+            <div id="letter-text" class="space-y-4 text-sm sm:text-base leading-8 text-[#2c2720]">
+              <p>
+                لو في حاجة تستاهل أقول عليها "الحمد لله" طول السنين دي كلها، فهي إنك كنتي موجودة فيها. السنة عدّت بأيام حلوة وأيام تقيلة، بس مجرد إنك كنت جنبي اه يا شبر ونص مش السنة دي بس معايا باقي السنين و اننا خلصنا السنين دي سوا دا عندي بالدنيا .
+              </p>
+              <p>
+                شكراً على كل ضحكة ينغومتي ، كل مرة سمعتني فيها ، وكل وقت وقفت فيه معايا من غير ما أطلب. ممتن لوجودك جداً، وفرحان أكتر إننا داخلين 2027 مع بعض.
+              </p>
+              <p>
+                أتمنالك سنة جديدة يحبيبي ، مليانة راحة بال وضحك وخطوات حلوة تحقق فيها كل اللي بتحلمي بيه و تبقي دكتورتنا يحبيبي ، وأفضل دايماً جزء من أيامك الحلوة و مهندسك يحبيبي ❤️❤️❤️❤️❤️.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-[#1c1a16]/12 flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <p class="text-xs text-[#6b5e4a]">بكل الحب،</p>
+                <p class="font-bold text-[#a8323a] text-base sender-name">أحمد</p>
+              </div>
+              <button id="close-letter-btn" type="button"
+                class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-[#3e6b7c]/12 hover:bg-[#3e6b7c]/20 text-[#264b58] transition cursor-pointer">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>اقفلي الرسالة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Love Banner Section -->
+  <section class="relative z-10 py-14 sm:py-20 px-4 sm:px-6 text-center overflow-hidden">
+    <div class="hero-glow-red absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-40 rounded-full opacity-70 pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-6 mb-10"><div class="festive-divider"></div></div>
+    <h2 class="relative text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#faf3e6] leading-tight drop-shadow-lg">
+      بحبك <span class="text-[#c74a53]">ينغومتي</span> <span aria-label="قلوب">❤️❤️</span>
+    </h2>
+    <div class="max-w-4xl mx-auto px-6 mt-10"><div class="festive-divider"></div></div>
+  </section>
+
+  <!-- Wishes for 2027 Section -->
+  <section id="wishes" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-widest text-[#8ed2ec] font-bold">بداية جديدة</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[#faf3e6] mt-2">
+          أمنياتنا لسنة <span class="font-serif-display italic text-[#c74a53]">2027</span>
+        </h2>
+        <p class="text-sm text-[#faf3e6]/70 mt-2">اضغطي علي اي أمنية فيهم عشان تنوريها ينغومتي او ضيفي انتي بقي أمنية جديدة من عندك</p>
+      </div>
+
+      <div id="wishes-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+      <!-- Add custom wish -->
+      <form id="add-wish-form" class="glass-card rounded-2xl p-3 flex flex-col sm:flex-row gap-2.5 max-w-xl mx-auto border border-[#8ed2ec]/25">
+        <input id="new-wish-input" type="text" maxlength="80"
+          placeholder="اكتبي أمنية تحبي نحققها سوا في 2027..."
+          class="flex-1 bg-[#071012]/78 border border-[#8ed2ec]/25 rounded-xl px-4 py-2.5 text-sm text-[#faf3e6] placeholder:text-[#faf3e6]/45 focus:outline-none focus:border-[#8ed2ec]" />
+        <button type="submit"
+          class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#a8323a] to-[#872128] text-[#faf3e6] font-bold text-sm hover:from-[#c74a53] hover:to-[#a8323a] transition cursor-pointer whitespace-nowrap border border-[#8ed2ec]/30">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#b8e6f7]"></i>
+          <span>ضيفي أمنية</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-[#8ed2ec]/18 py-10 px-4 text-center">
+    <p class="text-[#b8e6f7] font-semibold text-sm sm:text-base">
+      كريسماس سعيد، وسنة <span class="font-serif-display italic text-[#c74a53]">2027</span> أحلى بوجودك
+    </p>
+  </footer>
+
+  <!-- Bottom-Right Floating Music Toggle Button (ONLY Play/Pause, 2:55 -> 4:52) -->
+  <div class="music-fab-wrapper flex items-center gap-2.5" id="music-widget">
+    <div id="music-pill-label"
+      class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs text-[#b8e6f7] border border-[#8ed2ec]/35 shadow-lg cursor-pointer select-none">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#c74a53]" id="pill-status-dot"></span>
+      <span class="font-medium" id="pill-status-text">Lovesong — Adele</span>
+    </div>
+
+    <div class="relative">
+      <span id="music-pulse-ring" class="hidden absolute inset-0 rounded-full border-2 border-[#8ed2ec] music-ring pointer-events-none"></span>
+      <button id="music-fab-btn" type="button" title="تشغيل/إيقاف Lovesong"
+        class="relative w-14 h-14 rounded-full bg-gradient-to-br from-[#c74a53] to-[#872128] text-[#faf3e6] shadow-2xl shadow-[#a8323a]/40 border-2 border-[#8ed2ec]/70 flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+        aria-label="تشغيل أو إيقاف أغنية Lovesong">
+        <i data-lucide="music" class="w-6 h-6 text-[#faf3e6]" id="fab-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Password Modal for Opening the Letter -->
+  <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="password-dialog" class="glass-card frost-glow rounded-3xl w-full max-w-sm p-6 border border-[#8ed2ec]/40 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-[#a8323a]/25 border border-[#c74a53]/55 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="lock" class="w-5 h-5 text-[#f0dba8]"></i>
+      </div>
+      <h3 class="text-lg font-bold text-[#faf3e6] mb-1">الرسالة محمية بباسورد</h3>
+      <p class="text-xs text-[#b8e6f7]/85 mb-1">اكتبي الباسورد عشان تفتحي الرسالة</p>
+      <p class="text-[11px] text-[#dfc07f] mb-5">تلميح: تاريخ مميز</p>
+      <form id="password-form" class="space-y-3">
+        <input id="letter-password-input" type="password" inputmode="numeric" maxlength="10" autocomplete="off"
+          placeholder="••••"
+          class="w-full text-center tracking-[0.4em] text-lg font-bold rounded-xl bg-[#071012]/80 border border-[#8ed2ec]/35 px-4 py-3 text-[#faf3e6] placeholder:text-[#faf3e6]/30 focus:outline-none focus:border-[#c74a53]" />
+        <p id="password-error" class="hidden text-xs text-[#f28b92] font-semibold">الباسورد غلط، جرّبي تاني</p>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="cancel-password-btn"
+            class="flex-1 px-4 py-2.5 rounded-xl text-sm text-[#faf3e6]/75 hover:bg-white/10 transition cursor-pointer">
+            إلغاء
+          </button>
+          <button type="submit"
+            class="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#a8323a] text-[#faf3e6] hover:bg-[#c74a53] border border-[#8ed2ec]/30 transition cursor-pointer">
+            افتحي
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card frost-glow rounded-3xl w-full max-w-md p-6 border border-[#8ed2ec]/40 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-[#b8e6f7] flex items-center gap-2">
+          <i data-lucide="pen-line" class="w-4 h-4 text-[#c74a53]"></i>
+          <span>تخصيص سريع للموقع</span>
+        </h3>
+        <button id="close-customize-btn" type="button"
+          class="p-1.5 rounded-full text-[#faf3e6]/60 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="customize-form" class="space-y-4">
+        <div>
+          <label for="input-recipient" class="block text-xs text-[#8ed2ec] mb-1.5">اسم الدلع / الاسم</label>
+          <input id="input-recipient" type="text" value="نغومتي"
+            class="w-full rounded-xl bg-[#071012]/80 border border-[#8ed2ec]/30 px-3.5 py-2.5 text-sm text-[#faf3e6] focus:outline-none focus:border-[#c74a53]" />
+        </div>
+        <div>
+          <label for="input-sender" class="block text-xs text-[#8ed2ec] mb-1.5">اسمك (توقيع الرسالة)</label>
+          <input id="input-sender" type="text" value="أحمد"
+            class="w-full rounded-xl bg-[#071012]/80 border border-[#8ed2ec]/30 px-3.5 py-2.5 text-sm text-[#faf3e6] focus:outline-none focus:border-[#c74a53]" />
+        </div>
+        <div>
+          <label for="input-custom-note" class="block text-xs text-[#8ed2ec] mb-1.5">سطر إضافي شخصي (اختياري)</label>
+          <textarea id="input-custom-note" rows="3" placeholder="اكتب جملة أو ذكرى بينكم..."
+            class="w-full rounded-xl bg-[#071012]/80 border border-[#8ed2ec]/30 px-3.5 py-2.5 text-sm text-[#faf3e6] placeholder:text-[#faf3e6]/40 focus:outline-none focus:border-[#c74a53]"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-customize-btn"
+            class="px-4 py-2 rounded-xl text-sm text-[#faf3e6]/75 hover:bg-white/10 transition cursor-pointer">
+            إلغاء
+          </button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl text-sm font-bold bg-[#a8323a] text-[#faf3e6] hover:bg-[#c74a53] border border-[#8ed2ec]/30 transition cursor-pointer">
+            حفظ التعديل
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-card border border-[#8ed2ec]/45 text-xs sm:text-sm text-[#b8e6f7] shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2600);
+    }
+
+    // ==============================
+    // 1. Snowfall Canvas (Always On, Icy Tint)
+    // ==============================
+    const snowCanvas = document.getElementById('snow-canvas');
+    const ctx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+    let snowRaf = null;
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeSnow();
+      const count = Math.min(115, Math.floor(window.innerWidth / 12));
+      snowflakes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.6 + 1.0,
+        speed: Math.random() * 0.8 + 0.32,
+        drift: Math.random() * 0.5 - 0.25,
+        opacity: Math.random() * 0.55 + 0.32,
+        icy: i % 4 === 0,
+      }));
+    }
+
+    function drawSnow() {
+      if (snowRaf) cancelAnimationFrame(snowRaf);
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowflakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = f.icy
+          ? `rgba(184, 230, 247, ${f.opacity})`
+          : `rgba(250, 243, 230, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(f.y * 0.012) * 0.25;
+
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+      }
+      snowRaf = requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    initSnow();
+    drawSnow();
+
+    // Nav scroll styling
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('top-nav');
+      if (window.scrollY > 40) {
+        nav.style.background = 'rgba(7, 16, 18, 0.86)';
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.borderBottom = '1px solid rgba(142, 210, 236, 0.18)';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.borderBottom = 'none';
+      }
+    });
+
+    // ==============================
+    // 2. Countdown to 2027
+    // ==============================
+    function updateCountdown() {
+      const target = new Date('2027-01-01T00:00:00+02:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        document.getElementById('cd-done-msg').classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==============================
+    // 3. Password-Protected Letter (0220)
+    // ==============================
+    const LETTER_PASSCODE = '0220';
+    const envelopeClosed = document.getElementById('envelope-closed-view');
+    const letterBody = document.getElementById('letter-body');
+    const passwordModal = document.getElementById('password-modal');
+    const passwordDialog = document.getElementById('password-dialog');
+    const passwordInput = document.getElementById('letter-password-input');
+    const passwordError = document.getElementById('password-error');
+
+    function openPasswordModal() {
+      passwordError.classList.add('hidden');
+      passwordInput.value = '';
+      passwordModal.classList.remove('hidden');
+      passwordModal.classList.add('flex');
+      setTimeout(() => passwordInput.focus(), 60);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.add('hidden');
+      passwordModal.classList.remove('flex');
+    }
+
+    function revealLetter() {
+      envelopeClosed.classList.add('hidden');
+      letterBody.classList.add('open');
+      if (window.confetti) {
+        window.confetti({
+          particleCount: 55,
+          spread: 65,
+          origin: { y: 0.6 },
+          colors: ['#c74a53', '#8ed2ec', '#dfc07f', '#faf3e6']
+        });
+      }
+    }
+
+    document.getElementById('toggle-letter-btn').addEventListener('click', openPasswordModal);
+    document.getElementById('cancel-password-btn').addEventListener('click', closePasswordModal);
+    passwordModal.addEventListener('click', (e) => {
+      if (e.target === passwordModal) closePasswordModal();
+    });
+
+    document.getElementById('password-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (passwordInput.value.trim() === LETTER_PASSCODE) {
+        closePasswordModal();
+        revealLetter();
+      } else {
+        passwordError.classList.remove('hidden');
+        passwordDialog.classList.remove('shake');
+        void passwordDialog.offsetWidth;
+        passwordDialog.classList.add('shake');
+        passwordInput.select();
+      }
+    });
+
+    document.getElementById('close-letter-btn').addEventListener('click', () => {
+      letterBody.classList.remove('open');
+      setTimeout(() => envelopeClosed.classList.remove('hidden'), 350);
+    });
+
+    // ==============================
+    // 5. Wishes for 2027
+    // ==============================
+    let wishes = [
+      { id: 'w1', text: 'نحقق أهدافنا ونتبسط بالنتيجة', lit: true },
+      { id: 'w2', text: 'راحة بال وهدوء في كل الأيام', lit: false },
+      { id: 'w3', text: 'سفرية أو خروجة حلوة تفضل في بالنا', lit: false },
+      { id: 'w4', text: 'صحة وخير لينا ولكل اللي بنحبهم', lit: false },
+      { id: 'w5', text: 'ضحك أكتر وزعل أقل بكتير', lit: false },
+      { id: 'w6', text: 'نفضل موجودين في حياة بعض دايماً', lit: true },
+    ];
+
+    function renderWishes() {
+      const grid = document.getElementById('wishes-grid');
+      grid.innerHTML = wishes.map(w => `
+        <button type="button" data-wish-id="${w.id}"
+          class="wish-card text-right glass-card rounded-2xl p-4 border cursor-pointer flex items-start gap-3 ${w.lit ? 'lit' : 'border-[#8ed2ec]/18 hover:border-[#c74a53]/45'}">
+          <span class="mt-0.5 shrink-0">
+            <i data-lucide="star" class="w-4 h-4 ${w.lit ? 'text-[#b8e6f7] fill-[#c74a53]' : 'text-[#faf3e6]/40'}"></i>
+          </span>
+          <span class="text-sm leading-relaxed ${w.lit ? 'text-[#faf3e6] font-semibold' : 'text-[#faf3e6]/80'}">${escapeHtml(w.text)}</span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-wish-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-wish-id');
+          const target = wishes.find(x => x.id === id);
+          if (!target) return;
+          target.lit = !target.lit;
+          if (target.lit && window.confetti) {
+            window.confetti({
+              particleCount: 18,
+              spread: 45,
+              origin: { y: 0.72 },
+              colors: ['#c74a53', '#8ed2ec', '#dfc07f', '#faf3e6']
+            });
+          }
+          renderWishes();
+          refreshIcons();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    document.getElementById('add-wish-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('new-wish-input');
+      const val = input.value.trim();
+      if (!val) return;
+      wishes.push({ id: 'w' + Date.now(), text: val, lit: true });
+      input.value = '';
+      renderWishes();
+      refreshIcons();
+      showToast('الأمنية اتضافت لسنة 2027!');
+    });
+
+    renderWishes();
+
+    // ==============================
+    // 6. Simple Music Play/Pause Toggle ONLY (2:55 -> 4:52)
+    // ==============================
+    const CLIP_START = 2 * 60 + 55; // 2:55 (175s)
+    const CLIP_END = 4 * 60 + 52;   // 4:52 (292s)
+
+    const audio = document.getElementById('bg-audio');
+    const musicFabBtn = document.getElementById('music-fab-btn');
+    const musicPillLabel = document.getElementById('music-pill-label');
+    const fabIcon = document.getElementById('fab-icon');
+    const musicPulseRing = document.getElementById('music-pulse-ring');
+    const pillStatusDot = document.getElementById('pill-status-dot');
+
+    function ensureInClipRange() {
+      if (!Number.isFinite(audio.currentTime) || audio.currentTime < CLIP_START || audio.currentTime >= CLIP_END) {
+        try { audio.currentTime = CLIP_START; } catch (_) {}
+      }
+    }
+
+    function syncAudioUI() {
+      const playing = !audio.paused && !audio.ended;
+      if (playing) {
+        musicPulseRing.classList.remove('hidden');
+        fabIcon.setAttribute('data-lucide', 'pause');
+        pillStatusDot.style.background = '#8ed2ec';
+      } else {
+        musicPulseRing.classList.add('hidden');
+        fabIcon.setAttribute('data-lucide', 'music');
+        pillStatusDot.style.background = '#c74a53';
+      }
+      refreshIcons();
+    }
+
+    async function togglePlayback() {
+      try {
+        if (audio.paused) {
+          ensureInClipRange();
+          await audio.play();
+        } else {
+          audio.pause();
+        }
+      } catch (err) {
+        showToast('اضغطي تاني لتشغيل الأغنية');
+      }
+      syncAudioUI();
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      try { audio.currentTime = CLIP_START; } catch (_) {}
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.currentTime >= CLIP_END) {
+        audio.currentTime = CLIP_START;
+        if (!audio.paused) audio.play().catch(() => {});
+      } else if (audio.currentTime < CLIP_START) {
+        try { audio.currentTime = CLIP_START; } catch (_) {}
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      ensureInClipRange();
+      syncAudioUI();
+    });
+    audio.addEventListener('pause', syncAudioUI);
+    audio.addEventListener('ended', () => {
+      try { audio.currentTime = CLIP_START; } catch (_) {}
+      audio.play().catch(() => {});
+      syncAudioUI();
+    });
+
+    musicFabBtn.addEventListener('click', togglePlayback);
+    musicPillLabel.addEventListener('click', togglePlayback);
+
+    // ==============================
+    // 7. Quick Customization Modal
+    // ==============================
+    const customizeModal = document.getElementById('customize-modal');
+    const recipientInput = document.getElementById('input-recipient');
+    const senderInput = document.getElementById('input-sender');
+    const customNoteInput = document.getElementById('input-custom-note');
+
+    function applyCustomization(data) {
+      document.querySelectorAll('.recipient-name').forEach(el => {
+        el.textContent = data.recipient || 'نغومتي';
+      });
+      document.querySelectorAll('.sender-name').forEach(el => {
+        el.textContent = data.sender || 'أحمد';
+      });
+      const existingExtra = document.getElementById('extra-personal-note');
+      if (existingExtra) existingExtra.remove();
+      if (data.note && data.note.trim()) {
+        const p = document.createElement('p');
+        p.id = 'extra-personal-note';
+        p.className = 'p-3 rounded-xl bg-[#8ed2ec]/14 border-r-4 border-[#a8323a] text-[#2c2720] font-medium';
+        p.textContent = data.note.trim();
+        document.getElementById('letter-text').appendChild(p);
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem('xmas_2026_nagham');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        recipientInput.value = parsed.recipient || 'نغومتي';
+        senderInput.value = parsed.sender || 'أحمد';
+        customNoteInput.value = parsed.note || '';
+        applyCustomization(parsed);
+      }
+    } catch (_) {}
+
+    function openCustomize() {
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+    }
+    function closeCustomize() {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    }
+
+    document.getElementById('open-customize-btn').addEventListener('click', openCustomize);
+    document.getElementById('close-customize-btn').addEventListener('click', closeCustomize);
+    document.getElementById('cancel-customize-btn').addEventListener('click', closeCustomize);
+    customizeModal.addEventListener('click', (e) => {
+      if (e.target === customizeModal) closeCustomize();
+    });
+
+    document.getElementById('customize-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        recipient: recipientInput.value.trim() || 'نغومتي',
+        sender: senderInput.value.trim() || 'أحمد',
+        note: customNoteInput.value.trim()
+      };
+      applyCustomization(data);
+      try {
+        localStorage.setItem('xmas_2026_custom', JSON.stringify(data));
+      } catch (_) {}
+      closeCustomize();
+      showToast('التعديل اتطبق على الموقع!');
+    });
+
+    refreshIcons();
+    syncAudioUI();
+  </script>
+</body>
+</html>
