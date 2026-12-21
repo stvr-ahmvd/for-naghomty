@@ -165,11 +165,10 @@
       padding: 1.25rem;
       text-align: center;
     }
-    .flip-card-front {
-      background: rgba(12, 26, 30, 0.72);
-      border: 1px solid rgba(142, 210, 236, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+   .flip-card-front {
+      transform: rotateY(0deg);
+      background: rgba(12, 26, 30, 0.92);
+      border: 1px solid rgba(142, 210, 236, 0.25);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .flip-card:hover .flip-card-front {
@@ -177,11 +176,9 @@
       box-shadow: 0 0 24px rgba(168, 50, 58, 0.16);
     }
     .flip-card-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(145deg, rgba(168, 50, 58, 0.22), rgba(142, 210, 236, 0.16));
-      border: 1px solid rgba(142, 210, 236, 0.48);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      transform: rotateY(180deg) translateZ(1px);
+      background: linear-gradient(145deg, #2d141a, #10252d);
+      border: 1px solid rgba(142, 210, 236, 0.52);
       box-shadow: 0 0 28px rgba(142, 210, 236, 0.16);
     }
 
